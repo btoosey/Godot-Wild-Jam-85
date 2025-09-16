@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://cjmwqbuuv2x6y"]
+[gd_scene load_steps=7 format=3 uid="uid://cjmwqbuuv2x6y"]
 
 [ext_resource type="Script" uid="uid://bvy5kwahnwy5j" path="res://scripts/stamp/stamp.gd" id="1_duy2w"]
 [ext_resource type="Script" uid="uid://bbo2dkq47dq42" path="res://scripts/stamp/components/horizontal_growth.gd" id="2_h0qpa"]
 [ext_resource type="Script" uid="uid://bcqiulwomh5sg" path="res://scripts/stamp/components/hover_component.gd" id="2_x7doi"]
+[ext_resource type="Script" uid="uid://b3qyse5p7g60c" path="res://scripts/stamp/components/vertical_growth.gd" id="3_mc2qs"]
 
 [sub_resource type="Gradient" id="Gradient_0e084"]
 
@@ -40,9 +41,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -101.0
-offset_top = -41.0
+offset_top = -123.0
 offset_right = 101.0
-offset_bottom = 41.0
+offset_bottom = 123.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("GradientTexture2D_duy2w")
@@ -54,6 +55,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 alignment = 1
 script = ExtResource("2_h0qpa")
 
@@ -66,6 +68,27 @@ size_flags_horizontal = 2
 custom_minimum_size = Vector2(24, 0)
 layout_mode = 2
 size_flags_horizontal = 10
+
+[node name="VerticalGrowth" type="VBoxContainer" parent="StampMask"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 1
+script = ExtResource("3_mc2qs")
+
+[node name="Top" type="Control" parent="StampMask/VerticalGrowth"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_vertical = 2
+
+[node name="Bottom" type="Control" parent="StampMask/VerticalGrowth"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_vertical = 10
 
 [node name="HoverComponent" type="Control" parent="."]
 layout_mode = 1
@@ -80,5 +103,9 @@ script = ExtResource("2_x7doi")
 [connection signal="mouse_exited" from="StampMask/HorizontalGrowth/Left" to="StampMask/HorizontalGrowth" method="_on_left_mouse_exited"]
 [connection signal="mouse_entered" from="StampMask/HorizontalGrowth/Right" to="StampMask/HorizontalGrowth" method="_on_right_mouse_entered"]
 [connection signal="mouse_exited" from="StampMask/HorizontalGrowth/Right" to="StampMask/HorizontalGrowth" method="_on_right_mouse_exited"]
+[connection signal="mouse_entered" from="StampMask/VerticalGrowth/Top" to="StampMask/VerticalGrowth" method="_on_top_mouse_entered"]
+[connection signal="mouse_exited" from="StampMask/VerticalGrowth/Top" to="StampMask/VerticalGrowth" method="_on_top_mouse_exited"]
+[connection signal="mouse_entered" from="StampMask/VerticalGrowth/Bottom" to="StampMask/VerticalGrowth" method="_on_bottom_mouse_entered"]
+[connection signal="mouse_exited" from="StampMask/VerticalGrowth/Bottom" to="StampMask/VerticalGrowth" method="_on_bottom_mouse_exited"]
 [connection signal="mouse_entered" from="HoverComponent" to="HoverComponent" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="HoverComponent" to="HoverComponent" method="_on_mouse_exited"]
