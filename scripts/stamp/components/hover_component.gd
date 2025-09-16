@@ -11,9 +11,7 @@ func _on_mouse_entered() -> void:
 		return
 
 	is_hovered = true
-	print("hovered")
 
 
 func _on_mouse_exited() -> void:
 	is_hovered = false
-	print("not hovered")
