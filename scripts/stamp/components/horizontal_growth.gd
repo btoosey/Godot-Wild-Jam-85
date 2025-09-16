@@ -1,6 +1,7 @@
+class_name HorizontalGrowthBars
 extends HBoxContainer
 
-const CURSOR_ARROW_HORIZONTAL = preload("res://assets/ui/cursors/cursor_arrow_horizontal.png")
+signal update_cursor
 
 @onready var left: Control = $Left
 @onready var right: Control = $Right
@@ -42,20 +43,20 @@ func expand_stamp() -> void:
 
 
 func _on_left_mouse_entered() -> void:
-	Input.set_custom_mouse_cursor(CURSOR_ARROW_HORIZONTAL)
 	is_expandable = true
+	update_cursor.emit()
 
 
 func _on_left_mouse_exited() -> void:
-	Input.set_custom_mouse_cursor(null)
 	is_expandable = false
+	update_cursor.emit()
 
 
 func _on_right_mouse_entered() -> void:
-	Input.set_custom_mouse_cursor(CURSOR_ARROW_HORIZONTAL)
 	is_expandable = true
+	update_cursor.emit()
 
 
 func _on_right_mouse_exited() -> void:
-	Input.set_custom_mouse_cursor(null)
 	is_expandable = false
+	update_cursor.emit()

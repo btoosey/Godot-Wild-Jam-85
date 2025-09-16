@@ -1,6 +1,7 @@
+class_name VerticalGrowthBars
 extends VBoxContainer
 
-const CURSOR_ARROW_VERTICAL = preload("res://assets/ui/cursors/cursor_arrow_vertical.png")
+signal update_cursor
 
 @onready var top: Control = $Top
 @onready var bottom: Control = $Bottom
@@ -42,20 +43,20 @@ func expand_stamp() -> void:
 
 
 func _on_top_mouse_entered() -> void:
-	Input.set_custom_mouse_cursor(CURSOR_ARROW_VERTICAL)
 	is_expandable = true
+	update_cursor.emit()
 
 
 func _on_top_mouse_exited() -> void:
-	Input.set_custom_mouse_cursor(null)
 	is_expandable = false
+	update_cursor.emit()
 
 
 func _on_bottom_mouse_entered() -> void:
-	Input.set_custom_mouse_cursor(CURSOR_ARROW_VERTICAL)
 	is_expandable = true
+	update_cursor.emit()
 
 
 func _on_bottom_mouse_exited() -> void:
-	Input.set_custom_mouse_cursor(null)
 	is_expandable = false
+	update_cursor.emit()
