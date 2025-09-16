@@ -26,7 +26,8 @@ window/stretch/scale_mode="integer"
 
 folder_colors={
 "res://assets/": "pink",
-"res://scenes/": "orange"
+"res://scenes/": "orange",
+"res://scripts/": "blue"
 }
 
 [rendering]

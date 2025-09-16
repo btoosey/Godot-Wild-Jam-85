@@ -1,0 +1,53 @@
+[gd_scene load_steps=5 format=3 uid="uid://cjmwqbuuv2x6y"]
+
+[ext_resource type="Script" uid="uid://bvy5kwahnwy5j" path="res://scripts/stamp/stamp.gd" id="1_duy2w"]
+[ext_resource type="Script" uid="uid://bcqiulwomh5sg" path="res://scripts/stamp/components/hover_component.gd" id="2_x7doi"]
+
+[sub_resource type="Gradient" id="Gradient_0e084"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_duy2w"]
+gradient = SubResource("Gradient_0e084")
+width = 192
+height = 82
+
+[node name="Stamp" type="Control" node_paths=PackedStringArray("hover_component")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 64.0
+offset_bottom = 82.0
+script = ExtResource("1_duy2w")
+hover_component = NodePath("HoverComponent")
+
+[node name="StampMask" type="Control" parent="."]
+clip_contents = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 64.0
+offset_bottom = 82.0
+
+[node name="StampImage" type="TextureRect" parent="StampMask"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -101.0
+offset_top = -41.0
+offset_right = 101.0
+offset_bottom = 41.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_duy2w")
+
+[node name="HoverComponent" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_x7doi")
+
+[connection signal="mouse_entered" from="HoverComponent" to="HoverComponent" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="HoverComponent" to="HoverComponent" method="_on_mouse_exited"]
