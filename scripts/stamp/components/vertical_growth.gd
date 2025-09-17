@@ -7,6 +7,7 @@ signal update_cursor
 @onready var bottom: Control = $Bottom
 
 var stamp_mask
+var is_enabled: bool = false
 var is_expandable: bool = false
 var is_expanded: bool = false
 

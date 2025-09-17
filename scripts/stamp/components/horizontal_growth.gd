@@ -7,6 +7,7 @@ signal update_cursor
 @onready var right: Control = $Right
 
 var stamp_mask
+var is_enabled: bool = false
 var is_expandable: bool = false
 var is_expanded: bool = false
 
@@ -43,20 +44,24 @@ func expand_stamp() -> void:
 
 
 func _on_left_mouse_entered() -> void:
+
 	is_expandable = true
 	update_cursor.emit()
 
 
 func _on_left_mouse_exited() -> void:
+
 	is_expandable = false
 	update_cursor.emit()
 
 
 func _on_right_mouse_entered() -> void:
+
 	is_expandable = true
 	update_cursor.emit()
 
 
 func _on_right_mouse_exited() -> void:
+
 	is_expandable = false
 	update_cursor.emit()

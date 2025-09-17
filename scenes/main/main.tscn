@@ -1,11 +1,42 @@
-[gd_scene load_steps=2 format=3 uid="uid://dq1dmgomrhwjg"]
+[gd_scene load_steps=7 format=3 uid="uid://dq1dmgomrhwjg"]
 
+[ext_resource type="Script" uid="uid://d0h8k25se2bjt" path="res://scripts/main/main.gd" id="1_6q06x"]
 [ext_resource type="PackedScene" uid="uid://cjmwqbuuv2x6y" path="res://scenes/stamp/stamp.tscn" id="1_hyk8p"]
+[ext_resource type="Script" uid="uid://dr75lkvahctjx" path="res://scripts/state_machines/game_state_machine/game_state_machine.gd" id="2_iuonh"]
+[ext_resource type="Script" uid="uid://b3iy0uthm0g38" path="res://scripts/state_machines/game_state_machine/game_states/game_collection_state.gd" id="3_l3cfh"]
+[ext_resource type="Script" uid="uid://bu54b6e0mrvmb" path="res://scripts/state_machines/game_state_machine/game_states/game_stamp_focus_state.gd" id="4_6q06x"]
+[ext_resource type="Script" uid="uid://cpkdo1q0wb28y" path="res://scripts/ui/stamp_focus_background.gd" id="5_ow5a4"]
 
 [node name="Main" type="Node"]
+script = ExtResource("1_6q06x")
 
-[node name="Stamp" parent="." instance=ExtResource("1_hyk8p")]
+[node name="GameStateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_iuonh")
+initial_state = NodePath("GameCollectionState")
+
+[node name="GameCollectionState" type="Node" parent="GameStateMachine"]
+script = ExtResource("3_l3cfh")
+
+[node name="GameStampFocusState" type="Node" parent="GameStateMachine"]
+script = ExtResource("4_6q06x")
+state = 1
+
+[node name="StampFocusBackground" type="Panel" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_ow5a4")
+
+[node name="Stamps" type="Node" parent="."]
+
+[node name="Stamp" parent="Stamps" instance=ExtResource("1_hyk8p")]
 offset_left = 252.0
 offset_top = 141.0
 offset_right = 252.0
 offset_bottom = 141.0
+
+[connection signal="mouse_entered" from="StampFocusBackground" to="StampFocusBackground" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="StampFocusBackground" to="StampFocusBackground" method="_on_mouse_exited"]
