@@ -1,0 +1,145 @@
+[gd_scene load_steps=13 format=3 uid="uid://cjmwqbuuv2x6y"]
+
+[ext_resource type="Script" uid="uid://bvy5kwahnwy5j" path="res://scripts/stamp/stamp.gd" id="1_duy2w"]
+[ext_resource type="Script" uid="uid://pysl7k6wnov" path="res://scripts/state_machines/stamp_state_machine/stamp_state_machine.gd" id="2_4x5aw"]
+[ext_resource type="Script" uid="uid://bbo2dkq47dq42" path="res://scripts/stamp/components/horizontal_growth.gd" id="2_h0qpa"]
+[ext_resource type="Script" uid="uid://bcqiulwomh5sg" path="res://scripts/stamp/components/hover_component.gd" id="2_x7doi"]
+[ext_resource type="Script" uid="uid://3j2mim654el7" path="res://scripts/state_machines/stamp_state_machine/stamp_states/stamp_image_state.gd" id="3_etq03"]
+[ext_resource type="Script" uid="uid://b3qyse5p7g60c" path="res://scripts/stamp/components/vertical_growth.gd" id="3_mc2qs"]
+[ext_resource type="Script" uid="uid://chwpy10455nod" path="res://scripts/state_machines/stamp_state_machine/stamp_states/stamp_collection_state.gd" id="4_gt2cs"]
+[ext_resource type="Script" uid="uid://bjy0jedecn2fr" path="res://scripts/stamp/components/cursor_change_component.gd" id="5_5g0ms"]
+[ext_resource type="Script" uid="uid://bwx857j7jt7cd" path="res://scripts/state_machines/stamp_state_machine/stamp_states/stamp_focused_state.gd" id="5_vqa4c"]
+[ext_resource type="Script" uid="uid://baylabk46e8x0" path="res://scripts/stamp/components/focus_component.gd" id="6_airxe"]
+
+[sub_resource type="Gradient" id="Gradient_0e084"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_duy2w"]
+gradient = SubResource("Gradient_0e084")
+width = 192
+height = 82
+
+[node name="Stamp" type="Control" node_paths=PackedStringArray("focus_component") groups=["stamps"]]
+z_index = 1
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_duy2w")
+focus_component = NodePath("FocusComponent")
+
+[node name="StampStateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_4x5aw")
+initial_state = NodePath("StampCollectionState")
+
+[node name="StampImageState" type="Node" parent="StampStateMachine"]
+script = ExtResource("3_etq03")
+
+[node name="StampCollectionState" type="Node" parent="StampStateMachine"]
+script = ExtResource("4_gt2cs")
+state = 1
+
+[node name="StampFocusedState" type="Node" parent="StampStateMachine"]
+script = ExtResource("5_vqa4c")
+state = 2
+
+[node name="StampMask" type="Control" parent="."]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -41.0
+offset_right = 32.0
+offset_bottom = 41.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StampImage" type="TextureRect" parent="StampMask"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -101.0
+offset_top = -123.0
+offset_right = 101.0
+offset_bottom = 123.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_duy2w")
+
+[node name="HorizontalGrowth" type="HBoxContainer" parent="StampMask"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 1
+script = ExtResource("2_h0qpa")
+
+[node name="Left" type="Control" parent="StampMask/HorizontalGrowth"]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+size_flags_horizontal = 2
+
+[node name="Right" type="Control" parent="StampMask/HorizontalGrowth"]
+custom_minimum_size = Vector2(24, 0)
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="VerticalGrowth" type="VBoxContainer" parent="StampMask"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 1
+script = ExtResource("3_mc2qs")
+
+[node name="Top" type="Control" parent="StampMask/VerticalGrowth"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_vertical = 2
+
+[node name="Bottom" type="Control" parent="StampMask/VerticalGrowth"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_vertical = 10
+
+[node name="HoverComponent" type="Control" parent="StampMask"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_x7doi")
+
+[node name="CursorChangeComponent" type="Node" parent="StampMask" node_paths=PackedStringArray("vertical_growth", "horizontal_growth")]
+script = ExtResource("5_5g0ms")
+vertical_growth = NodePath("../VerticalGrowth")
+horizontal_growth = NodePath("../HorizontalGrowth")
+
+[node name="FocusComponent" type="Control" parent="." node_paths=PackedStringArray("hover_component")]
+z_index = 1
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("6_airxe")
+hover_component = NodePath("../StampMask/HoverComponent")
+
+[connection signal="mouse_entered" from="StampMask/HorizontalGrowth/Left" to="StampMask/HorizontalGrowth" method="_on_left_mouse_entered"]
+[connection signal="mouse_exited" from="StampMask/HorizontalGrowth/Left" to="StampMask/HorizontalGrowth" method="_on_left_mouse_exited"]
+[connection signal="mouse_entered" from="StampMask/HorizontalGrowth/Right" to="StampMask/HorizontalGrowth" method="_on_right_mouse_entered"]
+[connection signal="mouse_exited" from="StampMask/HorizontalGrowth/Right" to="StampMask/HorizontalGrowth" method="_on_right_mouse_exited"]
+[connection signal="mouse_entered" from="StampMask/VerticalGrowth/Top" to="StampMask/VerticalGrowth" method="_on_top_mouse_entered"]
+[connection signal="mouse_exited" from="StampMask/VerticalGrowth/Top" to="StampMask/VerticalGrowth" method="_on_top_mouse_exited"]
+[connection signal="mouse_entered" from="StampMask/VerticalGrowth/Bottom" to="StampMask/VerticalGrowth" method="_on_bottom_mouse_entered"]
+[connection signal="mouse_exited" from="StampMask/VerticalGrowth/Bottom" to="StampMask/VerticalGrowth" method="_on_bottom_mouse_exited"]
+[connection signal="mouse_entered" from="StampMask/HoverComponent" to="StampMask/HoverComponent" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="StampMask/HoverComponent" to="StampMask/HoverComponent" method="_on_mouse_exited"]
