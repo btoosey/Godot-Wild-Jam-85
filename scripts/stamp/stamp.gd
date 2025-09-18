@@ -3,6 +3,7 @@ extends Control
 
 @export var focus_component: FocusComponent
 
+@onready var stamp_state_machine: StampStateMachine = $StampStateMachine as StampStateMachine
 @onready var game_state_machine: GameStateMachine = $"../../GameStateMachine" as GameStateMachine
 @onready var stamp_mask: Control = $StampMask
 @onready var horizontal_growth: HorizontalGrowthBars = $StampMask/HorizontalGrowth
@@ -12,6 +13,7 @@ extends Control
 
 
 func _ready() -> void:
+	stamp_state_machine.init()
 	focus_component.stamp_focused.connect(_on_stamp_focused)
 	horizontal_growth.update_cursor.connect(_on_update_cursor)
 	vertical_growth.update_cursor.connect(_on_update_cursor)

@@ -1,10 +1,14 @@
-[gd_scene load_steps=9 format=3 uid="uid://cjmwqbuuv2x6y"]
+[gd_scene load_steps=13 format=3 uid="uid://cjmwqbuuv2x6y"]
 
 [ext_resource type="Script" uid="uid://bvy5kwahnwy5j" path="res://scripts/stamp/stamp.gd" id="1_duy2w"]
+[ext_resource type="Script" uid="uid://pysl7k6wnov" path="res://scripts/state_machines/stamp_state_machine/stamp_state_machine.gd" id="2_4x5aw"]
 [ext_resource type="Script" uid="uid://bbo2dkq47dq42" path="res://scripts/stamp/components/horizontal_growth.gd" id="2_h0qpa"]
 [ext_resource type="Script" uid="uid://bcqiulwomh5sg" path="res://scripts/stamp/components/hover_component.gd" id="2_x7doi"]
+[ext_resource type="Script" uid="uid://3j2mim654el7" path="res://scripts/state_machines/stamp_state_machine/stamp_states/stamp_image_state.gd" id="3_etq03"]
 [ext_resource type="Script" uid="uid://b3qyse5p7g60c" path="res://scripts/stamp/components/vertical_growth.gd" id="3_mc2qs"]
+[ext_resource type="Script" uid="uid://chwpy10455nod" path="res://scripts/state_machines/stamp_state_machine/stamp_states/stamp_collection_state.gd" id="4_gt2cs"]
 [ext_resource type="Script" uid="uid://bjy0jedecn2fr" path="res://scripts/stamp/components/cursor_change_component.gd" id="5_5g0ms"]
+[ext_resource type="Script" uid="uid://bwx857j7jt7cd" path="res://scripts/state_machines/stamp_state_machine/stamp_states/stamp_focused_state.gd" id="5_vqa4c"]
 [ext_resource type="Script" uid="uid://baylabk46e8x0" path="res://scripts/stamp/components/focus_component.gd" id="6_airxe"]
 
 [sub_resource type="Gradient" id="Gradient_0e084"]
@@ -20,6 +24,21 @@ layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_duy2w")
 focus_component = NodePath("FocusComponent")
+
+[node name="StampStateMachine" type="Node" parent="." node_paths=PackedStringArray("initial_state")]
+script = ExtResource("2_4x5aw")
+initial_state = NodePath("StampCollectionState")
+
+[node name="StampImageState" type="Node" parent="StampStateMachine"]
+script = ExtResource("3_etq03")
+
+[node name="StampCollectionState" type="Node" parent="StampStateMachine"]
+script = ExtResource("4_gt2cs")
+state = 1
+
+[node name="StampFocusedState" type="Node" parent="StampStateMachine"]
+script = ExtResource("5_vqa4c")
+state = 2
 
 [node name="StampMask" type="Control" parent="."]
 clip_contents = true

@@ -44,20 +44,28 @@ func expand_stamp() -> void:
 
 
 func _on_top_mouse_entered() -> void:
+	if !is_enabled:
+		return
 	is_expandable = true
 	update_cursor.emit()
 
 
 func _on_top_mouse_exited() -> void:
+	if !is_enabled:
+		return
 	is_expandable = false
 	update_cursor.emit()
 
 
 func _on_bottom_mouse_entered() -> void:
+	if !is_enabled:
+		return
 	is_expandable = true
 	update_cursor.emit()
 
 
 func _on_bottom_mouse_exited() -> void:
+	if !is_enabled:
+		return
 	is_expandable = false
 	update_cursor.emit()
